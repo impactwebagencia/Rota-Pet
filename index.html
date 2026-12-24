@@ -1,519 +1,437 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rota Pet: transporte de cães e gatos com cuidado e atenção. Solicite seu orçamento.">
   <title>Rota Pet | Transporte de Pets com Cuidado e Segurança</title>
-  <meta name="description" content="Transporte de cães e gatos entre cidades e estados com cuidado, atenção e planejamento. Solicite seu orçamento com a Rota Pet.">
-  <meta name="theme-color" content="#673ab7">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="container header-content">
-    <a href="#inicio" class="logo">
-      <img src="img/Logotipo Táxi Dog Rota Pet.png" alt="Logo Rota Pet">
-    </a>
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="container header-content">
 
-    <button class="menu-toggle" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="nav" id="nav">
-      <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#sobre">Sobre nós</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a href="#orcamento" class="nav-cta">Solicitar orçamento</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-  <section class="hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-content">
-        <span class="eyebrow">Cuidado em cada quilômetro</span>
-        <h1>Seu pet vai viajar? <span>Leve o carinho junto.</span></h1>
-        <p>
-          Mudança de cidade, viagem ou um novo destino? A Rota Pet ajuda
-          seu melhor amigo a chegar lá com atenção, conforto e cuidado
-          durante todo o trajeto.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#orcamento">Quero um orçamento</a>
-          <a class="btn btn-outline" href="#como-funciona">Como funciona</a>
-        </div>
-
-        <div class="hero-trust">
-          <span>🐾 Atendimento com atenção</span>
-          <span>🚗 Viagens planejadas</span>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <img src="img/cãonajanela.png" alt="Pet durante uma viagem">
-        <div class="image-note">
-          <span class="note-icon">💛</span>
-          <div>
-            <strong>Uma viagem mais tranquila</strong>
-            <small>Seu pet merece cuidado em cada etapa.</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="intro-strip">
-    <div class="container intro-content">
-      <p>Porque eles não são apenas passageiros.</p>
-      <strong>São parte da família. 🐾</strong>
-    </div>
-  </section>
-
-  <section class="section services" id="servicos">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Nossos serviços</span>
-        <h2>Um transporte pensado para <span>cada necessidade</span></h2>
-        <p>
-          Cada pet e cada viagem têm suas particularidades.
-          Por isso, planejamos o transporte conforme as necessidades de cada animal.
-        </p>
-      </div>
-
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon">🏡</div>
-          <h3>Mudança de cidade</h3>
-          <p>Vai começar uma nova etapa em outra cidade ou estado? Seu pet também faz parte dessa mudança.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">🐶</div>
-          <h3>Transporte de cães</h3>
-          <p>Planejamento de trajetos para cães, considerando o porte e as necessidades de cada animal.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">🐱</div>
-          <h3>Transporte de gatos</h3>
-          <p>Atenção especial aos felinos, respeitando seus cuidados e necessidades durante a viagem.</p>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">🧳</div>
-          <h3>Outros destinos</h3>
-          <p>Precisa levar seu pet a outro endereço? Consulte a disponibilidade do trajeto.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section about" id="sobre">
-    <div class="container about-grid">
-      <div class="about-images">
-        <img class="about-main-image" src="img/Gemini_Generated_Image.jpeg" alt="Transporte de pet realizado pela Rota Pet">
-        <div class="about-sticker">🐾 Cuidado do início ao destino</div>
-      </div>
-
-      <div class="about-content">
-        <span class="eyebrow">Sobre a Rota Pet</span>
-        <h2>Uma viagem importante merece <span>atenção de verdade.</span></h2>
-        <p>
-          Sabemos que transportar um animal de estimação envolve muito mais
-          do que chegar ao destino. Existe uma família esperando, uma rotina
-          mudando e um companheiro que precisa de atenção.
-        </p>
-        <p>
-          Na Rota Pet, cada solicitação é conversada e planejada com cuidado.
-          Nosso objetivo é tornar esse momento mais organizado e tranquilo
-          para você e para o seu pet.
-        </p>
-        <a href="#orcamento" class="text-link">Converse com a gente →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section care-section">
-    <div class="container care-grid">
-      <div class="care-content">
-        <span class="eyebrow">Cuidado em cada detalhe</span>
-        <h2>O bem-estar do seu pet também faz parte do <span>planejamento.</span></h2>
-        <p>
-          Antes da viagem, conversamos sobre as características do animal,
-          o trajeto e os cuidados necessários para organizar o transporte.
-        </p>
-
-        <ul class="check-list">
-          <li>✓ Informações sobre o pet e suas necessidades.</li>
-          <li>✓ Planejamento do percurso e do destino.</li>
-          <li>✓ Atenção à forma de transporte adequada.</li>
-          <li>✓ Orientações antes da realização da viagem.</li>
-        </ul>
-      </div>
-
-      <div class="care-image">
-        <img src="img/caixadetransporte.png" alt="Caixa de transporte para animais">
-      </div>
-    </div>
-  </section>
-
-  <section class="section how-section" id="como-funciona">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Simples e organizado</span>
-        <h2>Como funciona o <span>transporte?</span></h2>
-        <p>Você conta para a gente o que precisa. Nós conversamos sobre o trajeto e os detalhes da viagem.</p>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="step-number">01</span>
-          <div class="step-icon">💬</div>
-          <h3>Conte sua necessidade</h3>
-          <p>Informe origem, destino e alguns detalhes do seu pet.</p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-number">02</span>
-          <div class="step-icon">🗺️</div>
-          <h3>Planejamos o trajeto</h3>
-          <p>Conversamos sobre a viagem, os cuidados e a disponibilidade.</p>
-        </article>
-
-        <article class="step-card">
-          <span class="step-number">03</span>
-          <div class="step-icon">🐾</div>
-          <h3>Organizamos o transporte</h3>
-          <p>Com os detalhes alinhados, combinamos as condições da viagem.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section gallery-section">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Um pouco da nossa rotina</span>
-        <h2>Carinho que acompanha <span>cada viagem.</span></h2>
-        <p>Conheça um pouco mais sobre o cuidado e os detalhes do transporte.</p>
-      </div>
-
-      <div class="gallery-grid">
-        <button class="gallery-item" type="button" data-full="img/Transporte Pet com Sorriso e Carinho.png" aria-label="Ampliar foto">
-          <img src="img/Transporte Pet com Sorriso e Carinho.png" alt="Transporte de pets">
-          
-        </button>
-
-        <button class="gallery-item" type="button" data-full="img/Selfie no carro com cachorro branco.png" aria-label="Ampliar foto">
-          <img src="img/Selfie no carro com cachorro branco.png" alt="Cachorro durante o transporte">
-          
-        </button>
-
-        <button class="gallery-item" type="button" data-full="img/Selfie com cachorro no carro.png" aria-label="Ampliar foto">
-          <img src="img/Selfie com cachorro no carro.png" alt="Viagem com cachorro">
-         
-        </button>
-      </div>
-    </div>
-  </section>
-
-
-
-<!-- AVALIAÇÕES DO GOOGLE -->
-<section class="reviews-section" id="avaliacoes">
-  <div class="container">
-
-    <div class="reviews-header">
-      <span class="reviews-tag">A confiança de quem já viajou com a gente</span>
-
-      <h2>Quem já viajou com a Rota Pet recomenda!</h2>
-
-      <p>
-        Nosso maior reconhecimento é saber que os pets e seus tutores
-        tiveram uma boa experiência com nosso trabalho.
-      </p>
-
-      <div class="reviews-rating">
-        <span class="reviews-stars">★★★★★</span>
-        <strong>5 estrelas no Google</strong>
-      </div>
-    </div>
-
-    <div class="reviews-grid">
-
-      <article class="review-card">
-        <div class="review-stars">★★★★★</div>
-
-        <p class="review-text">
-          “Ótimo trabalho, eles levaram meu gato e minha cachorra de Curitiba
-          a SP! Comunicativos, respondem logo e avisam durante trajeto,
-          nota 1000/1000.”
-        </p>
-
-        <div class="review-author">
-          <div class="review-avatar">P</div>
-          <div>
-            <strong>Paula Estefany Rodrigues de Lima</strong>
-            <span>Avaliação no Google</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="review-card">
-        <div class="review-stars">★★★★★</div>
-
-        <p class="review-text">
-          “O melhor táxi Dog! Serviço top da Alessandra. Leva e traz,
-          fica cuidando do pet enquanto aguarda o atendimento para
-          castração e vacinação. Só tenho a agradecer pela disposição
-          e ótimo atendimento.”
-        </p>
-
-        <div class="review-author">
-          <div class="review-avatar">F</div>
-          <div>
-            <strong>Felipe Pereira</strong>
-            <span>Avaliação no Google</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="review-card">
-        <div class="review-stars">★★★★★</div>
-
-        <p class="review-text">
-          “Transporte seguro, motorista dedicada,
-          trabalho de excelência.”
-        </p>
-
-        <div class="review-author">
-          <div class="review-avatar">J</div>
-          <div>
-            <strong>Janete Wilczek</strong>
-            <span>Avaliação no Google</span>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="reviews-footer">
-      <a
-        href="https://share.google/xzPAssmel0Bsal3sc"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="reviews-button"
-      >
-        Ver todas as avaliações no Google
-        <span>↗</span>
+      <a href="#inicio" class="logo">
+        <img src="img/Logotipo Táxi Dog Rota Pet.png" alt="Rota Pet">
       </a>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Abrir menu">
+        ☰
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#orcamento" class="nav-cta">Solicitar orçamento</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INÍCIO -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-content">
+
+        <div class="hero-text">
+          <span class="hero-tag">ROTA PET</span>
+
+          <h1>Transporte de pets com cuidado e atenção.</h1>
+
+          <p>
+            Transporte de cães e gatos para diferentes destinos,
+            com planejamento e atenção às necessidades de cada pet.
+          </p>
+
+          <a href="#orcamento" class="btn btn-primary">
+            Solicitar orçamento
+          </a>
+        </div>
+
+        <div class="hero-image">
+          <img src="img/cãonajanela.png" alt="Cachorro durante transporte pet">
+        </div>
+
+      </div>
+    </section>
+
+
+
+<!-- INDICADORES ANIMADOS -->
+<section class="stats-section">
+  <div class="container stats-grid">
+
+    <div class="stat-item">
+      <strong><span class="counter" data-target="1000">0</span>+</strong>
+      <span>Viagens realizadas</span>
+    </div>
+
+    <div class="stat-item">
+      <strong><span class="counter" data-target="5">0</span>.0 ★</strong>
+      <span>Avaliação no Google</span>
+    </div>
+
+    <div class="stat-item">
+      <strong>Cães e gatos</strong>
+      <span>De diferentes portes</span>
     </div>
 
   </div>
 </section>
 
 
-  <section class="section faq-section" id="duvidas">
-    <div class="container faq-container">
-      <div class="section-heading">
-        <span class="eyebrow">Dúvidas frequentes</span>
-        <h2>O que você precisa <span>saber?</span></h2>
-        <p>Se sua dúvida não estiver aqui, fale com a gente pelo WhatsApp.</p>
-      </div>
 
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>A Rota Pet realiza viagens para outros estados?</summary>
-          <p>Trabalhamos com solicitações entre cidades e estados. Envie a origem e o destino para consultarmos a disponibilidade.</p>
-        </details>
+    <!-- FOTOS -->
+    <section class="gallery-section" id="fotos">
+      <div class="container">
 
-        <details class="faq-item">
-          <summary>Quais animais podem ser transportados?</summary>
-          <p>Atendemos solicitações para cães e gatos. As condições são avaliadas conforme o porte e as necessidades do animal.</p>
-        </details>
+        <div class="section-heading">
+          <span class="section-tag">NOSSA ROTINA</span>
+          <h2>Um pouquinho dos nossos trajetos</h2>
+          <p>Alguns registros dos nossos passageiros e viagens.</p>
+        </div>
 
-        <details class="faq-item">
-          <summary>Meu pet precisa de caixa de transporte?</summary>
-          <p>Essa questão é avaliada conforme as características do animal e as condições de segurança necessárias para a viagem.</p>
-        </details>
+        <div class="gallery-grid">
 
-        <details class="faq-item">
-          <summary>Como faço para saber o valor?</summary>
-          <p>O orçamento depende da origem, destino, data e características do pet. Preencha o formulário para iniciar o atendimento.</p>
-        </details>
+          <button class="gallery-item" type="button"
+            data-full="img/Transporte Pet com Sorriso e Carinho.png">
+            <img src="img/Transporte Pet com Sorriso e Carinho.png"
+              alt="Transporte de pet com carinho">
+          </button>
 
-        <details class="faq-item">
-          <summary>Com quanto tempo de antecedência devo solicitar?</summary>
-          <p>Se possível, entre em contato com antecedência para avaliarmos a disponibilidade e organizarmos os detalhes.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+          <button class="gallery-item" type="button"
+            data-full="img/Selfie no carro com cachorro branco.png">
+            <img src="img/Selfie no carro com cachorro branco.png"
+              alt="Cachorro durante transporte no carro">
+          </button>
 
-  <section class="section quote-section" id="orcamento">
-    <div class="container quote-grid">
-      <div class="quote-content">
-        <span class="eyebrow">Vamos conversar?</span>
-        <h2>O próximo destino do seu pet começa com uma <span>boa conversa.</span></h2>
-        <p>
-          Responda algumas perguntinhas rápidas para começarmos
-          a organizar o transporte do seu companheiro.
-        </p>
+          <button class="gallery-item" type="button"
+            data-full="img/Selfie com cachorro no carro.png">
+            <img src="img/Selfie com cachorro no carro.png"
+              alt="Registro de transporte pet">
+          </button>
 
-        <div class="quote-highlight">
-          <span>💛</span>
-          <p>Seu pet merece uma viagem planejada com carinho.</p>
         </div>
       </div>
+    </section>
 
-      <form class="quote-form" id="quoteForm">
-        <h3>Solicite seu orçamento</h3>
-        <p class="form-intro">É rapidinho! Conte para a gente:</p>
+    <!-- NOSSOS SERVIÇOS -->
+    <section class="services-section" id="servicos">
+      <div class="container">
 
-        <label for="nome">Como podemos chamar você?</label>
-        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+        <div class="section-heading">
+          <span class="section-tag">O QUE FAZEMOS</span>
+          <h2>Nossos serviços</h2>
+          <p>Transporte pensado para diferentes necessidades.</p>
+        </div>
 
-        <label for="origem">De onde seu pet vai sair? (Endereço Completo)</label>
-        <input type="text" id="origem" name="origem" placeholder="Cidade de origem" required>
+        <div class="services-grid">
 
-        <label for="destino">Para onde ele vai? (Endereço completo)</label>
-        <input type="text" id="destino" name="destino" placeholder="Cidade de destino" required>
+          <article class="service-card">
+            <div class="service-icon">🐶</div>
+            <h3>Transporte de pets</h3>
+            <p>
+              Transporte de cães e gatos para diferentes destinos,
+              com atenção e cuidado durante o trajeto.
+            </p>
+          </article>
 
-        <div class="form-row">
-          <div>
-            <label for="pet">Qual é o pet?</label>
-            <select id="pet" name="pet" required>
+          <article class="service-card">
+            <div class="service-icon">🐾</div>
+            <h3>Consultas e compromissos</h3>
+            <p>
+              Deslocamentos para veterinários, exames e outros
+              compromissos do seu pet.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🚗</div>
+            <h3>Viagens e mudanças</h3>
+            <p>
+              Transporte em trajetos curtos ou longos,
+              inclusive entre cidades e estados.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section class="about-section" id="sobre">
+      <div class="container about-content">
+
+        <div class="about-image">
+          <img src="img/Gemini_Generated_Image.jpeg"
+            alt="Cuidado e atenção com os pets">
+        </div>
+
+        <div class="about-text">
+          <span class="section-tag">SOBRE A ROTA PET</span>
+
+          <h2>Cuidado em cada trajeto.</h2>
+
+          <p>
+            A Rota Pet nasceu para facilitar o deslocamento de quem
+            considera seu animal de estimação parte da família.
+          </p>
+
+          <p>
+            Realizamos transportes com atenção às características
+            de cada pet, planejando cada trajeto com responsabilidade.
+          </p>
+
+          <p>
+            A forma de transporte é combinada de acordo com as
+            necessidades do animal e as características da viagem.
+          </p>
+
+          <a href="#orcamento" class="btn btn-primary">
+            Fale com a gente
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="reviews-section" id="avaliacoes">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-tag">QUEM JÁ VIAJOU COM A GENTE</span>
+          <h2>A confiança de quem conhece nosso trabalho</h2>
+          <p>Confira as avaliações dos nossos clientes.</p>
+        </div>
+
+        <div class="reviews-grid">
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+              Atendimento atencioso e muito cuidado com meu pet.
+              Fiquei muito satisfeita com o serviço!
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+              Excelente atendimento, muito carinho e responsabilidade
+              durante todo o transporte.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>
+              Recomendo! Serviço realizado com muito cuidado
+              e atenção ao nosso bichinho.
+            </p>
+          </article>
+
+        </div>
+
+        <div class="reviews-link">
+          <a href="https://share.google/xzPAssmel0Bsal3sc"
+            target="_blank" rel="noopener noreferrer">
+            Ver avaliações no Google
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DÚVIDAS FREQUENTES -->
+    <section class="faq-section" id="duvidas">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-tag">DÚVIDAS FREQUENTES</span>
+          <h2>Tem alguma dúvida?</h2>
+        </div>
+
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>Quais animais vocês transportam?</summary>
+            <p>Transportamos cães e gatos de diferentes portes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vocês fazem viagens para outras cidades?</summary>
+            <p>
+              Sim! Realizamos trajetos locais, intermunicipais
+              e interestaduais.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Preciso ter caixa de transporte?</summary>
+            <p>
+              Não necessariamente. Podemos conversar sobre a melhor
+              forma de transporte conforme o porte e as necessidades
+              do seu pet.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como faço para solicitar um orçamento?</summary>
+            <p>
+              Basta preencher o formulário ou entrar em contato
+              pelo WhatsApp.
+            </p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section class="quote-section" id="orcamento">
+      <div class="container quote-content">
+
+        <div class="quote-heading">
+          <span class="section-tag">VAMOS CONVERSAR?</span>
+          <h2>Solicite seu orçamento</h2>
+          <p>
+            Conte um pouquinho sobre o trajeto e seu pet.
+            Vamos conversar sobre o transporte ideal.
+          </p>
+        </div>
+
+        <form class="quote-form" id="quoteForm">
+
+          <div class="form-group">
+            <label for="name">Seu nome</label>
+            <input type="text" id="name" name="name"
+              placeholder="Como podemos te chamar?" required>
+          </div>
+
+          <div class="form-group">
+            <label for="origin">Onde será a saída?</label>
+            <input type="text" id="origin" name="origin"
+              placeholder="Cidade ou endereço de saída" required>
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Para onde vamos?</label>
+            <input type="text" id="destination" name="destination"
+              placeholder="Cidade ou endereço de destino" required>
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="pet">Qual é o pet?</label>
+              <select id="pet" name="pet" required>
+                <option value="">Selecione</option>
+                <option value="Cachorro">Cachorro</option>
+                <option value="Gato">Gato</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantos pets?</label>
+              <input type="number" id="quantity" name="quantity"
+                min="1" placeholder="Ex.: 1" required>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="size">Qual o porte do pet?</label>
+            <select id="size" name="size" required>
               <option value="">Selecione</option>
-              <option value="Cachorro">Cachorro</option>
-              <option value="Gato">Gato</option>
-              <option value="Cachorro e gato">Cachorro e gato</option>
-              <option value="Outro">Outro</option>
+              <option value="Pequeno">Pequeno</option>
+              <option value="Médio">Médio</option>
+              <option value="Grande">Grande</option>
+              <option value="Não sei informar">Não sei informar</option>
             </select>
           </div>
 
-          <div>
-            <label for="quantidade">Quantos pets?</label>
-            <input type="number" id="quantidade" name="quantidade" min="1" max="20" placeholder="Ex.: 1" required>
+          <div class="form-group">
+            <label>Como prefere transportar seu pet?</label>
+
+            <div class="radio-group">
+              <label>
+                <input type="radio" name="transport" value="Caixa de transporte">
+                Caixa de transporte
+              </label>
+
+              <label>
+                <input type="radio" name="transport" value="Cinto ou peitoral">
+                Cinto ou peitoral
+              </label>
+
+              <label>
+                <input type="radio" name="transport" value="Quero conversar sobre">
+                Quero conversar sobre
+              </label>
+            </div>
           </div>
-        </div>
 
-        <label for="porte">Qual o porte do seu pet?</label>
-        <select id="porte" name="porte" required>
-          <option value="">Selecione</option>
-          <option value="Pequeno">Pequeno</option>
-          <option value="Médio">Médio</option>
-          <option value="Grande">Grande</option>
-          <option value="Não sei informar">Não sei informar</option>
-        </select>
+          <div class="form-group">
+            <label for="date">Qual a data desejada?</label>
+            <input type="date" id="date" name="date">
+          </div>
 
-        <fieldset class="transport-options">
-          <legend>Como seu pet costuma viajar?</legend>
+          <div class="form-group">
+            <label for="details">Alguma informação adicional? (opcional)</label>
+            <textarea id="details" name="details"
+              rows="3"
+              placeholder="Conte algo importante sobre seu pet ou a viagem."></textarea>
+          </div>
 
-          <label class="radio-option">
-            <input type="radio" name="transporte" value="Em caixa de transporte" required>
-            <span>Em caixa de transporte</span>
-          </label>
+          <button type="submit" class="btn btn-primary form-submit">
+            Enviar pelo WhatsApp
+          </button>
 
-          <label class="radio-option">
-            <input type="radio" name="transporte" value="Com peitoral ou cinto de segurança">
-            <span>Com peitoral ou cinto de segurança</span>
-          </label>
+          <p id="formFeedback" class="form-feedback"></p>
 
-          <label class="radio-option">
-            <input type="radio" name="transporte" value="Prefiro conversar para decidir">
-            <span>Prefiro conversar para decidir</span>
-          </label>
-        </fieldset>
-
-        <label for="data">Quando pretende viajar?</label>
-        <input type="date" id="data" name="data">
-
-        <label for="detalhes">Quer contar mais alguma coisa? <span class="optional">(opcional)</span></label>
-        <textarea id="detalhes" name="detalhes" rows="3" placeholder="Peso aproximado, alguma necessidade especial..."></textarea>
-
-        <button type="submit" class="btn btn-primary form-submit">
-          Enviar pelo WhatsApp →
-        </button>
-
-        <small class="privacy-note">Você continuará o atendimento diretamente pelo WhatsApp.</small>
-        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="final-cta">
-    <div class="container final-cta-content">
-      <div>
-        <span class="eyebrow">Rota Pet</span>
-        <h2>O destino muda. O amor vai junto. 🐾</h2>
-        <p>Fale com a gente e conte como podemos ajudar na viagem do seu companheiro.</p>
+        </form>
       </div>
-      <a class="btn btn-light" href="https://wa.me/5541985061317" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
-    </div>
-  </section>
+    </section>
 
-</main>
+  </main>
 
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer-content">
 
-<footer class="footer">
-  <div class="container">
+      <a href="#inicio" class="footer-logo">
+        <img src="img/Logotipo Táxi Dog Rota Pet.png" alt="Rota Pet">
+      </a>
 
-    <div class="footer-content">
+      <p>Transporte de pets com cuidado e atenção.</p>
 
-      <div class="footer-brand">
-        <a href="#inicio" class="footer-logo">
-          <img src="img/Logotipo Táxi Dog Rota Pet.png" alt="Táxi Dog Rota Pet">
-        </a>
+      <a href="https://wa.me/5541985061317"
+        target="_blank" rel="noopener noreferrer">
+        Fale pelo WhatsApp
+      </a>
 
-        <p>
-          Seu pet merece uma viagem segura,
-          confortável e cheia de cuidado.
-        </p>
-      </div>
-
-      <div class="footer-navigation">
-        <h3>Navegue pelo site</h3>
-
-        <div class="footer-links">
-          <a href="#servicos">Serviços</a>
-          <a href="#sobre">Sobre nós</a>
-          <a href="#duvidas">Dúvidas frequentes</a>
-          <a href="#orcamento">Solicitar orçamento</a>
-        </div>
-      </div>
-
-      <div class="footer-contact">
-        <h3>Vamos viajar juntos?</h3>
-
-        <p>Fale com a gente e solicite seu orçamento.</p>
-
-        <a class="footer-whatsapp"
-           href="https://wa.me/5541985061317"
-           target="_blank"
-           rel="noopener noreferrer">
-          ✆ Falar pelo WhatsApp
-        </a>
-      </div>
+      <span>© <span id="currentYear"></span> Rota Pet. Todos os direitos reservados.</span>
 
     </div>
+  </footer>
 
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Rota Pet. Todos os direitos reservados.</span>
-      <a href="#inicio">Voltar ao topo ↑</a>
-    </div>
-
+  <!-- GALERIA / VISUALIZAÇÃO DE FOTOS -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button"
+      aria-label="Fechar imagem">&times;</button>
+    <img src="" alt="Foto ampliada">
   </div>
-</footer>
+
+</body>
+</html>
