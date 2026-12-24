@@ -1,16 +1,30 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-  // =====================================
-  // MENU MOBILE
-  // =====================================
+  // ========================================
+  // ANO AUTOMÁTICO NO RODAPÉ
+  // ========================================
+
+  const currentYear = document.getElementById("currentYear");
+
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+  }
+
+
+  // ========================================
+  // MENU PARA CELULAR
+  // ========================================
 
   const menuBtn = document.getElementById("menuBtn");
   const nav = document.getElementById("nav");
 
   if (menuBtn && nav) {
+
     menuBtn.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("active");
 
+      menuBtn.textContent = isOpen ? "×" : "☰";
       menuBtn.setAttribute("aria-expanded", String(isOpen));
       menuBtn.setAttribute(
         "aria-label",
@@ -18,213 +32,194 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    nav.querySelectorAll("a").forEach((link) => {
+    nav.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         nav.classList.remove("active");
+        menuBtn.textContent = "☰";
         menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.setAttribute("aria-label", "Abrir menu");
       });
     });
 
-    document.addEventListener("click", (event) => {
-      if (
-        nav.classList.contains("active") &&
-        !nav.contains(event.target) &&
-        !menuBtn.contains(event.target)
-      ) {
-        nav.classList.remove("active");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.setAttribute("aria-label", "Abrir menu");
-      }
-    });
   }
 
-  // =====================================
-  // ANO AUTOMÁTICO NO RODAPÉ
-  // =====================================
 
-  const year = document.getElementById("year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
-
-  // =====================================
-  // DATA MÍNIMA: HOJE
-  // =====================================
-
-  const dateInput = document.getElementById("data");
-
-  if (dateInput) {
-    const today = new Date();
-
-    const localDate = new Date(
-      today.getTime() - today.getTimezoneOffset() * 60000
-    )
-      .toISOString()
-      .split("T")[0];
-
-    dateInput.min = localDate;
-  }
-
-  // =====================================
-  // GALERIA E LIGHTBOX
-  // =====================================
-
-  const galleryItems = Array.from(
-    document.querySelectorAll(".gallery-item")
-  );
+  // ========================================
+  // AMPLIAR FOTOS DA GALERIA
+  // ========================================
 
   const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
-  const closeLightbox = document.getElementById("closeLightbox");
-  const prevButton = document.getElementById("lightboxPrev");
-  const nextButton = document.getElementById("lightboxNext");
+  const lightboxImage = lightbox?.querySelector("img");
+  const lightboxClose = lightbox?.querySelector(".lightbox-close");
 
-  let currentImageIndex = 0;
+  const galleryItems = document.querySelectorAll(".gallery-item");
 
-  function showImage(index) {
-    if (!galleryItems.length || !lightboxImage) return;
-
-    currentImageIndex =
-      (index + galleryItems.length) % galleryItems.length;
-
-    const selectedItem = galleryItems[currentImageIndex];
-    const image = selectedItem.querySelector("img");
-
-    const imagePath = selectedItem.dataset.full;
-
-    if (!imagePath) return;
-
-    lightboxImage.src = imagePath;
-    lightboxImage.alt = image
-      ? image.alt
-      : "Foto da galeria Rota Pet";
-  }
-
-  function openGallery(index) {
-    if (!lightbox) return;
-
-    showImage(index);
-
-    lightbox.classList.add("active");
-    lightbox.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    closeLightbox?.focus();
-  }
-
-  function closeGallery() {
+  function closeLightbox() {
     if (!lightbox) return;
 
     lightbox.classList.remove("active");
     lightbox.setAttribute("aria-hidden", "true");
 
-    document.body.style.overflow = "";
-
     if (lightboxImage) {
-      lightboxImage.removeAttribute("src");
+      lightboxImage.src = "";
     }
+
+    document.body.style.overflow = "";
   }
 
-  galleryItems.forEach((item, index) => {
+  galleryItems.forEach(item => {
+
     item.addEventListener("click", () => {
-      openGallery(index);
+
+      const imagePath = item.getAttribute("data-full");
+
+      if (!imagePath || !lightbox || !lightboxImage) return;
+
+      lightboxImage.src = imagePath;
+      lightboxImage.alt = item.querySelector("img")?.alt || "Foto ampliada";
+
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
     });
+
   });
 
-  closeLightbox?.addEventListener("click", closeGallery);
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
 
-  prevButton?.addEventListener("click", () => {
-    showImage(currentImageIndex - 1);
-  });
+  if (lightbox) {
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
 
-  nextButton?.addEventListener("click", () => {
-    showImage(currentImageIndex + 1);
-  });
-
-  lightbox?.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      closeGallery();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (!lightbox?.classList.contains("active")) return;
-
+  document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-      closeGallery();
-    }
-
-    if (event.key === "ArrowRight") {
-      showImage(currentImageIndex + 1);
-    }
-
-    if (event.key === "ArrowLeft") {
-      showImage(currentImageIndex - 1);
+      closeLightbox();
     }
   });
 
-  // =====================================
-  // FORMULÁRIO DE ORÇAMENTO
-  // ENVIO PELO WHATSAPP
-  // =====================================
+
+  // ========================================
+  // FORMULÁRIO DE ORÇAMENTO PARA WHATSAPP
+  // ========================================
 
   const quoteForm = document.getElementById("quoteForm");
   const formFeedback = document.getElementById("formFeedback");
 
-  const whatsappNumber = "5541985061317";
+  if (quoteForm) {
 
-  quoteForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
+    quoteForm.addEventListener("submit", event => {
 
-    if (!quoteForm.checkValidity()) {
-      quoteForm.reportValidity();
-      return;
+      event.preventDefault();
+
+      if (!quoteForm.checkValidity()) {
+        quoteForm.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(quoteForm);
+
+      const name = formData.get("name")?.trim();
+      const origin = formData.get("origin")?.trim();
+      const destination = formData.get("destination")?.trim();
+      const pet = formData.get("pet");
+      const quantity = formData.get("quantity");
+      const size = formData.get("size");
+      const transport = formData.get("transport") || "A combinar";
+      const date = formData.get("date") || "Ainda não definida";
+      const details = formData.get("details")?.trim() || "Nenhuma";
+
+      const message = `
+Olá! Gostaria de solicitar um orçamento para transporte pet.
+
+*Nome:* ${name}
+
+*Local de saída:* ${origin}
+
+*Destino:* ${destination}
+
+*Pet:* ${pet}
+
+*Quantidade:* ${quantity}
+
+*Porte:* ${size}
+
+*Preferência de transporte:* ${transport}
+
+*Data desejada:* ${date}
+
+*Informações adicionais:* ${details}
+
+Aguardo o retorno. Obrigado(a)!
+      `.trim();
+
+      const phone = "5541985061317";
+
+      const whatsappURL =
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+      if (formFeedback) {
+        formFeedback.textContent =
+          "Seu WhatsApp será aberto com as informações do orçamento.";
+      }
+
+    });
+
+  }
+
+
+  // ========================================
+  // CONTADORES ANIMADOS
+  // ========================================
+
+  const counters = document.querySelectorAll(".counter");
+
+  const animateCounter = (counter) => {
+    const target = Number(counter.dataset.target);
+    const duration = 1800;
+    const startTime = performance.now();
+
+    function updateCounter(currentTime) {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+
+      // Suaviza a animação
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+
+      const currentValue = Math.floor(easeOut * target);
+
+      counter.textContent = currentValue.toLocaleString("pt-BR");
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.textContent = target.toLocaleString("pt-BR");
+      }
     }
 
-    const formData = new FormData(quoteForm);
+    requestAnimationFrame(updateCounter);
+  };
 
-    const nome = formData.get("nome").trim();
-    const origem = formData.get("origem").trim();
-    const destino = formData.get("destino").trim();
-    const pet = formData.get("pet");
-    const quantidade = formData.get("quantidade");
-    const porte = formData.get("porte");
-    const transporte = formData.get("transporte");
-    const data = formData.get("data");
-    const detalhes = formData.get("detalhes").trim();
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
 
-    const dataFormatada = data
-      ? data.split("-").reverse().join("/")
-      : "Ainda não definida";
-
-    const mensagem = [
-      "Olá! Gostaria de solicitar um orçamento com a Rota Pet. 🐾",
-      "",
-      `*Nome:* ${nome}`,
-      `*Origem:* ${origem}`,
-      `*Destino:* ${destino}`,
-      `*Pet:* ${pet}`,
-      `*Quantidade:* ${quantidade}`,
-      `*Porte:* ${porte}`,
-      `*Forma habitual de transporte:* ${transporte}`,
-      `*Data desejada:* ${dataFormatada}`,
-      `*Informações adicionais:* ${detalhes || "Não informado"}`,
-      "",
-      "Aguardo o retorno. Obrigado(a)!"
-    ].join("\n");
-
-    const whatsappUrl =
-      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(mensagem)}`;
-
-    if (formFeedback) {
-      formFeedback.textContent =
-        "Abrindo o WhatsApp para você enviar sua solicitação...";
-    }
-
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  counters.forEach(counter => {
+    observer.observe(counter);
   });
+
 
 });
